@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: crudDB
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: crud_user
+      POSTGRES_PASSWORD: crud_password
+      POSTGRES_DB: crud
+    ports:
+      - "5435:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./migrations/001_init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  pg_data:
